@@ -27,7 +27,7 @@ GitHub Copilot が主担当として、対象リポジトリの確認、Codex �
 
 4. **Pull Request を作成する**
    - Codex の提案を参考に、実際のコミット・差分に合ったタイトルと説明を決めます。テスト結果や変更内容について、確認できていないことを事実のように書きません。
-   - base を `main`、head を同じリポジトリの `develop` に指定して Pull Request を作成します。作成に GitHub の Pull Request 作成ツールまたは `gh pr create` を使えます。
+   - base を `main`、head を同じリポジトリの `develop` に指定して Pull Request を作成します。作成に `gh pr create` を使用する場合、本文の指定にはセッションキャッシュフォルダ（例: `.cache/` またはセッションの `files/`）内に `pr_body.txt` を一時格納して `--body-file` で指定し、PR作成完了後は速やかにそのファイルを自動削除します。
    - 作成後、Pull Request が open で、base/head が指定どおりであることを確認し、URL をユーザーに伝えます。
 
 ## 禁止事項
