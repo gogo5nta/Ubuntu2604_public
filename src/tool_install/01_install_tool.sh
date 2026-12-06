@@ -38,6 +38,14 @@ echo "install git"
 sudo apt install -y git
 
 # -------------------
+# for uv
+# ---------------
+echo "install uv"
+
+# macOS/Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# -------------------
 # for remote connection
 # ---------------
 echo "install openssh-server"
