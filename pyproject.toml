@@ -1,0 +1,28 @@
+﻿[project]
+name = "ubuntu2406-public"
+version = "0.0.1"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+
+# 依存関係
+dependencies = [
+    # URL操作
+    "requests>=2.34.2",
+    # uv syncで、仮想環境とproject.tomlの依存関係を同期するために必要なライブラリ
+    "beautifulsoup4>=4.12.0",
+    # .envの自動読み込みに必要なライブラリ
+    "python-dotenv>=1.2.2",
+    # Markdownの自動操作に必要なライブラリ
+    "markdownify>=0.14.0",
+    # 画像の自動操作に必要なライブラリ
+    "pillow>=12.1.1",
+    # PDFの自動操作に必要なライブラリ    
+    "pymupdf>=1.27.2.3",
+    # docx_to_Markdown word(docx)の自動操作に必要なライブラリ
+    "python-docx>=1.2.0",
+    # curlの自動操作に必要なライブラリ
+    "requests>=2.31.0",
+    # .URL > URL_to_Markdwonの自動操作に必要なライブラリ
+    "selenium>=4.20.0",
+]

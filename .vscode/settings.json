@@ -1,0 +1,11 @@
+{
+  // VS Code のCopilotの応答言語を日本語に設定
+  "github.copilot.chat.localeOverride": "ja",
+
+  // VS Code のソース管理で Copilot がコミットメッセージを日本語で提案
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "コミットメッセージは日本語で提案してください。"
+    }
+  ]
+}
