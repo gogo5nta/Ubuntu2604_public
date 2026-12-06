@@ -1,6 +1,6 @@
 ﻿[project]
 name = "Ubuntu2604-public"
-version = "0.0.2"
+version = "0.1.0"
 description = "Ubuntu2604-public repository"
 readme = "README.md"
 requires-python = ">=3.14"
