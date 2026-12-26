@@ -1,5 +1,5 @@
 #!/bin/bash
-# update 2026.12.04 23:00JST
+# update 2026.12.26 12:00JST
 
 # ----------------------------------
 # Check OS ver and Kernel ver
@@ -110,3 +110,9 @@ sudo apt -y install code
 # -------------------
 echo "install gnome-tweaks"
 sudo apt install -y gnome-tweaks
+
+# -------------------
+# for md-viewer
+# -------------------
+echo "(snap) install md-viewer"
+sudo snap install md-viewer
