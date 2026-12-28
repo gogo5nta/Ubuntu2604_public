@@ -89,6 +89,23 @@ fi
 # 現在のユーザーをdockerグループへ追加する
 $SUDO usermod -aG docker "${SUDO_USER:-${USER}}"
 
+# .bashrcにDocker用エイリアスを追加する
+TARGET_USER="${SUDO_USER:-${USER}}"
+if [[ -n "${TARGET_USER}" ]]; then
+  TARGET_HOME=$(getent passwd "${TARGET_USER}" | cut -d: -f6)
+else
+  TARGET_HOME="${HOME}"
+fi
+
+if [[ -f "${TARGET_HOME}/.bashrc" ]] && ! grep -q "alias dp='docker ps" "${TARGET_HOME}/.bashrc"; then
+  cat << 'EOF' >> "${TARGET_HOME}/.bashrc"
+
+# add alias
+alias dp='docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"'
+EOF
+  echo "Added alias dp to ${TARGET_HOME}/.bashrc"
+fi
+
 # NVIDIA GPUが検出された場合だけNVIDIA Container Toolkitを設定する
 if command -v nvidia-smi >/dev/null 2>&1; then
   echo "NVIDIA GPUを検出したためNVIDIA Container Toolkitをセットアップします"
