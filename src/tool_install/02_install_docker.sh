@@ -125,3 +125,32 @@ fi
 echo "セットアップが完了しました"
 echo "sudoなしでDockerを使うには、一度ログアウトまたは再起動してください"
 echo "確認コマンド: docker run --rm hello-world"
+echo "NVIDIA GPU確認コマンド: docker run --rm --gpus all nvidia/cuda:12.6.1-base-ubuntu24.04 nvidia-smi"
+
+# **********************
+# --- 調査結果の詳細 ---
+# **********************
+
+# CUDA 12.6.x の対応 OS
+# ---------------------
+# Docker Hubの NVIDIA 公式 nvidia/cuda リポジトリを確認したところ、
+# CUDA 12.6.x 系でサポートされている Ubuntu などのディストリビューションは 
+# ubuntu24.04、ubuntu22.04、ubuntu20.04、ubi8/9、rockylinux8/9 などであり、
+# ubuntu26.04 のタグは存在しません。
+
+# Ubuntu 26.04 がサポートされている CUDA バージョン
+# ---------------------
+# ubuntu26.04 タグが提供されているのは、より新しい CUDA 13.x 系
+#（例: 13.5.1-base-ubuntu26.04 など）以降になります。
+
+# 今後の対応方針について
+# ---------------------
+# コンテナ内の OS バージョンについて:
+#  NVIDIA Container Toolkit を使用する場合、コンテナ内のベースイメージのOSバージョン
+#（例: ubuntu24.04）がホストOS（Ubuntu 26.04）と異なっていても、NVIDIAドライバが適切に
+# 機能していればGPU（--gpus all）を問題なく利用可能です。
+# そのため、動作確認用のイメージとして nvidia/cuda:12.6.1-base-ubuntu24.04 を
+#そのまま利用することは技術的に問題ありません。
+
+# どうしても Ubuntu 26.04 ベースの CUDA イメージを使いたい場合:
+# CUDA 13.x系（例: nvidia/cuda:13.5.1-base-ubuntu26.04）にバージョンを上げる必要があります。
