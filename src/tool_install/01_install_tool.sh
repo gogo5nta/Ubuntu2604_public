@@ -1,5 +1,5 @@
 #!/bin/bash
-# update 2026.12.26 12:00JST
+# update 2026.12.29 23:00JST
 
 # ----------------------------------
 # Check OS ver and Kernel ver
@@ -132,3 +132,12 @@ sudo apt install -y gnome-tweaks
 # -------------------
 echo "(snap) install md-viewer"
 sudo snap install md-viewer
+
+# -------------------
+# for nautilus-adimin
+# -------------------
+echo "install nautilus-admin"
+sudo apt install -y nautilus-admin
+
+echo "add nautilus-admin to context menu"
+nautilus -q
