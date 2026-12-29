@@ -96,10 +96,20 @@ echo "install vscode"
 sudo apt install -y software-properties-common apt-transport-https wget curl -y
 
 # Import the Microsoft GPG key
-wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/microsoft.gpg > /dev/null
+sudo install -d -m 0755 /etc/apt/keyrings
+wget -qO- https://packages.microsoft.com/keys/microsoft.asc |
+  sudo gpg --dearmor --yes -o /etc/apt/keyrings/microsoft.gpg
+sudo chmod a+r /etc/apt/keyrings/microsoft.gpg
 
 # Enable the Visual Studio Code repository
-sudo add-apt-repository "deb [arch=amd64] https://packages.microsoft.com/repos/vscode stable main"
+sudo tee /etc/apt/sources.list.d/vscode.sources >/dev/null <<EOF
+Types: deb
+URIs: https://packages.microsoft.com/repos/code
+Suites: stable
+Components: main
+Architectures: amd64
+Signed-By: /etc/apt/keyrings/microsoft.gpg
+EOF
 
 # Update package lists and install Visual Studio Code
 sudo apt -y update
