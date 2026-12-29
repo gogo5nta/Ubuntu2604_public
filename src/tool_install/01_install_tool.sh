@@ -102,6 +102,12 @@ wget -qO- https://packages.microsoft.com/keys/microsoft.asc |
 sudo chmod a+r /etc/apt/keyrings/microsoft.gpg
 
 # Enable the Visual Studio Code repository
+legacy_vscode_url="https://packages.microsoft.com/repos/vscode"
+for source in /etc/apt/sources.list /etc/apt/sources.list.d/*.list; do
+  if [[ -f "${source}" ]] && sudo grep -qF "${legacy_vscode_url}" "${source}"; then
+    sudo sed -i "\|${legacy_vscode_url}|d" "${source}"
+  fi
+done
 sudo tee /etc/apt/sources.list.d/vscode.sources >/dev/null <<EOF
 Types: deb
 URIs: https://packages.microsoft.com/repos/code
