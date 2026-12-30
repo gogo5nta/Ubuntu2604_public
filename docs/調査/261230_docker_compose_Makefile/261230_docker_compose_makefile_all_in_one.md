@@ -223,6 +223,7 @@ make model-status
 # 特定サービス（例: langfuse-web）のログだけ確認
 make logs S=langfuse-web
 ```
+
 ---
 
 ## 6. `.env` と `.env.proxy` の差分テンプレート全文と設定ポイント
@@ -421,6 +422,7 @@ Ubuntu での `make` 導入手順、`.DEFAULT_GOAL := help` と `##` コメン�
 
 **回答:**
 [第6章（`.env` と `.env.proxy` の差分テンプレート全文と設定ポイント）](#6-env-と-envproxy-の差分テンプレート全文と設定ポイント) に記載のとおり、両ファイルの差分一覧、`.env` / `.env.proxy` の全文テンプレート、認証プロキシ・`NO_PROXY`・空欄定義の注意点を提示し、`261229_makefile_env.md` として出力・追加しました。
+
 ---
 
 ## 9. 参考リンク一覧（URL 付き）
