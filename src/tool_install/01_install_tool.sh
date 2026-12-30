@@ -141,3 +141,12 @@ sudo apt install -y nautilus-admin
 
 echo "add nautilus-admin to context menu"
 nautilus -q
+
+# -------------------
+# for make and build-essential
+# -------------------
+echo "install make only"
+sudo apt update && sudo apt install -y make
+
+echo "install build-essential （gcc, make, etc.）"
+sudo apt update && sudo apt install -y build-essential
