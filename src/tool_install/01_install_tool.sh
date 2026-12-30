@@ -1,12 +1,13 @@
 #!/bin/bash
-# update 2026.12.04 23:00JST
+# update 2026.12.29 23:00JST
 
 # ----------------------------------
 # Check OS ver and Kernel ver
 # ----------------------------------
 echo "# Check OS ver and Kernel ver"
-cat /etc/os-release > ../info/os-release.txt
-uname -r > ../info/kernel-version.txt
+mkdir -p ../../cache/info
+cat /etc/os-release > ../../cache/info/os-release.txt
+uname -r > ../../cache/info/kernel-version.txt
 
 # ----------------------------------
 # for Japanese user, the folder name is in Japanese, so rename it to English
@@ -96,10 +97,26 @@ echo "install vscode"
 sudo apt install -y software-properties-common apt-transport-https wget curl -y
 
 # Import the Microsoft GPG key
-wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/microsoft.gpg > /dev/null
+sudo install -d -m 0755 /etc/apt/keyrings
+wget -qO- https://packages.microsoft.com/keys/microsoft.asc |
+  sudo gpg --dearmor --yes -o /etc/apt/keyrings/microsoft.gpg
+sudo chmod a+r /etc/apt/keyrings/microsoft.gpg
 
 # Enable the Visual Studio Code repository
-sudo add-apt-repository "deb [arch=amd64] https://packages.microsoft.com/repos/vscode stable main"
+legacy_vscode_url="https://packages.microsoft.com/repos/vscode"
+for source in /etc/apt/sources.list /etc/apt/sources.list.d/*.list; do
+  if [[ -f "${source}" ]] && sudo grep -qF "${legacy_vscode_url}" "${source}"; then
+    sudo sed -i "\|${legacy_vscode_url}|d" "${source}"
+  fi
+done
+sudo tee /etc/apt/sources.list.d/vscode.sources >/dev/null <<EOF
+Types: deb
+URIs: https://packages.microsoft.com/repos/code
+Suites: stable
+Components: main
+Architectures: amd64
+Signed-By: /etc/apt/keyrings/microsoft.gpg
+EOF
 
 # Update package lists and install Visual Studio Code
 sudo apt -y update
@@ -110,3 +127,27 @@ sudo apt -y install code
 # -------------------
 echo "install gnome-tweaks"
 sudo apt install -y gnome-tweaks
+
+# -------------------
+# for md-viewer
+# -------------------
+echo "(snap) install md-viewer"
+sudo snap install md-viewer
+
+# -------------------
+# for nautilus-adimin
+# -------------------
+echo "install nautilus-admin"
+sudo apt install -y nautilus-admin
+
+echo "add nautilus-admin to context menu"
+nautilus -q
+
+# -------------------
+# for make and build-essential
+# -------------------
+echo "install make only"
+sudo apt update && sudo apt install -y make
+
+echo "install build-essential （gcc, make, etc.）"
+sudo apt update && sudo apt install -y build-essential
