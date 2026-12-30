@@ -5,8 +5,9 @@
 # Check OS ver and Kernel ver
 # ----------------------------------
 echo "# Check OS ver and Kernel ver"
-cat /etc/os-release > ../info/os-release.txt
-uname -r > ../info/kernel-version.txt
+mkdir -p ../../cache/info
+cat /etc/os-release > ../../cache/info/os-release.txt
+uname -r > ../../cache/info/kernel-version.txt
 
 # ----------------------------------
 # for Japanese user, the folder name is in Japanese, so rename it to English
