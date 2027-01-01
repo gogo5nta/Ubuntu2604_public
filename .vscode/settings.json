@@ -7,5 +7,34 @@
     {
       "text": "コミットメッセージは日本語で提案してください。"
     }
-  ]
+  ],
+
+  // Makefile や Markdown (.md) などのファイルでもコード補完やクイックサジェストを有効化
+  "editor.quickSuggestions": {
+    "other": "on",
+    "comments": "on",
+    "strings": "on"
+  },
+
+  // Makefile 向けの設定
+  "[makefile]": {
+    "editor.quickSuggestions": {
+      "other": "on",
+      "comments": "on",
+      "strings": "on"
+    },
+    "editor.tabSize": 4,
+    "editor.insertSpaces": false
+  },
+
+  // Markdown (.md) 向けの設定
+  "[markdown]": {
+    "editor.quickSuggestions": {
+      "other": "on",
+      "comments": "on",
+      "strings": "on"
+    },
+    "editor.wordWrap": "on",
+    "editor.suggest.showWords": true
+  }
 }
